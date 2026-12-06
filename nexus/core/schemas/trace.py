@@ -10,19 +10,13 @@ from types import MappingProxyType
 from typing import Self
 
 from pydantic import (
-    BaseModel,
-    ConfigDict,
     Field,
     field_serializer,
     field_validator,
     model_validator,
 )
 
-
-class FrozenModel(BaseModel):
-    """Immutable base model forbidding extra fields."""
-
-    model_config = ConfigDict(frozen=True, extra="forbid")
+from nexus.core.schemas.base import FrozenModel
 
 
 class TraceStatus(StrEnum):
