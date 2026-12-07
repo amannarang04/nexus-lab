@@ -1,0 +1,31 @@
+{
+  "dataset_id": "demo",
+  "version": "1.0.0",
+  "queries": [
+    {
+      "query_id": "q1",
+      "query": "Which entity founded Nexus Labs and in what year?",
+      "relevant_chunk_ids": ["chunk-001", "chunk-002"]
+    },
+    {
+      "query_id": "q2",
+      "query": "How does the retrieval pipeline verify entity provenance?",
+      "relevant_chunk_ids": ["chunk-003"]
+    },
+    {
+      "query_id": "q3",
+      "query": "What evidence state is assigned when provenance is missing?",
+      "relevant_chunk_ids": ["chunk-004", "chunk-005"]
+    },
+    {
+      "query_id": "q4",
+      "query": "Which metrics gate deterministic regression testing by default?",
+      "relevant_chunk_ids": ["chunk-006"]
+    },
+    {
+      "query_id": "q5",
+      "query": "What exit code indicates a configuration or dataset mismatch error?",
+      "relevant_chunk_ids": ["chunk-007"]
+    }
+  ]
+}
