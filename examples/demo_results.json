@@ -1,0 +1,24 @@
+{
+  "results": [
+    {
+      "query_id": "q1",
+      "retrieved_chunk_ids": ["chunk-001", "chunk-999", "chunk-002"]
+    },
+    {
+      "query_id": "q2",
+      "retrieved_chunk_ids": ["chunk-003", "chunk-010"]
+    },
+    {
+      "query_id": "q3",
+      "retrieved_chunk_ids": ["chunk-004", "chunk-005"]
+    },
+    {
+      "query_id": "q4",
+      "retrieved_chunk_ids": ["chunk-998", "chunk-997", "chunk-006"]
+    },
+    {
+      "query_id": "q5",
+      "retrieved_chunk_ids": ["chunk-990"]
+    }
+  ]
+}
