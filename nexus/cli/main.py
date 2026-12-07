@@ -9,10 +9,15 @@ import typer
 
 from nexus import __version__
 from nexus.cli.dataset import dataset_app
-from nexus.storage.workspace import WorkspaceError, init_workspace, workspace_db_path
+from nexus.cli.errors import cli_error_guard
+from nexus.cli.evaluate import baseline_app, evaluate_command, test_command
+from nexus.storage.workspace import init_workspace, workspace_db_path
 
 app = typer.Typer(add_completion=False, no_args_is_help=True)
 app.add_typer(dataset_app, name="dataset")
+app.add_typer(baseline_app, name="baseline")
+app.command("evaluate")(evaluate_command)
+app.command("test")(test_command)
 
 
 def _version_callback(value: bool) -> None:
@@ -45,12 +50,9 @@ def init_command(
     ] = Path("."),
 ) -> None:
     """Initialize a NEXUS workspace in the target directory."""
-    already_initialized = workspace_db_path(workspace).is_file()
-    try:
+    with cli_error_guard():
+        already_initialized = workspace_db_path(workspace).is_file()
         ws_path = init_workspace(workspace)
-    except WorkspaceError as exc:
-        typer.echo(f"error: {exc}", err=True)
-        raise typer.Exit(code=2) from exc
 
     if already_initialized:
         typer.echo(f"NEXUS workspace already initialized at {ws_path}")

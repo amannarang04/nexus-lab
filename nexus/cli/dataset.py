@@ -7,14 +7,13 @@ from typing import Annotated
 
 import typer
 
+from nexus.cli.errors import cli_error_guard
 from nexus.storage.datasets import (
-    DatasetFileError,
     DatasetSummary,
     add_dataset,
     list_datasets,
     load_dataset_file,
 )
-from nexus.storage.workspace import WorkspaceError
 
 dataset_app = typer.Typer(help="Manage evaluation datasets.", no_args_is_help=True)
 
@@ -58,12 +57,9 @@ def add_command(
     ] = Path("."),
 ) -> None:
     """Add an evaluation dataset file to the workspace."""
-    try:
+    with cli_error_guard():
         dataset = load_dataset_file(file)
         result = add_dataset(workspace, dataset)
-    except (WorkspaceError, DatasetFileError) as exc:
-        typer.echo(f"error: {exc}", err=True)
-        raise typer.Exit(code=2) from exc
 
     if result.status == "added":
         typer.echo(f"Added dataset {result.dataset_id}@{result.version} ({result.content_hash})")
@@ -79,11 +75,8 @@ def list_command(
     ] = Path("."),
 ) -> None:
     """List evaluation datasets registered in the workspace."""
-    try:
+    with cli_error_guard():
         datasets = list_datasets(workspace)
-    except WorkspaceError as exc:
-        typer.echo(f"error: {exc}", err=True)
-        raise typer.Exit(code=2) from exc
 
     if not datasets:
         typer.echo("No datasets.")
